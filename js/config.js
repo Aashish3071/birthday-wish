@@ -6,7 +6,7 @@ window.CARD_CONFIG = {
   name: "Bhawna",
 
   // Who the card is from
-  from: "With love, from all of us",
+  from: "With all my love, Saurav",
 
   // Short line shown on the opening envelope
   envelopeText: "Someone special has a surprise for you…",
