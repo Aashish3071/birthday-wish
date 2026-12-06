@@ -6,7 +6,7 @@ A single-page birthday card with an opening envelope, a 3D photo carousel, backg
 
 1. **Name & message:** edit `name`, `from`, `envelopeText` and the `message` paragraphs.
 2. **Photos:** put her pictures (jpg/png/webp) in `photos/` and list them in `photos` with captions. Any number works. Portrait photos (4:5) look best.
-3. **Song:** save an mp3 as `music/song.mp3`, or point `song` at another file. If no song file is found, a soft music-box "Happy Birthday" plays instead.
+3. **Song:** set `youtubeId` to the id after `watch?v=` in a YouTube link (it plays through the embedded YouTube player), or use an mp3 in `music/` via `song`. If neither loads, a soft music-box "Happy Birthday" plays instead.
 
 ## Preview locally
 

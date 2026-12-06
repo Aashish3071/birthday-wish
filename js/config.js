@@ -3,7 +3,7 @@
 // ============================================================
 window.CARD_CONFIG = {
   // Her name (shown big on the card)
-  name: "Beautiful",
+  name: "Bhawna",
 
   // Who the card is from
   from: "With love, from all of us",
@@ -33,8 +33,13 @@ window.CARD_CONFIG = {
   // Seconds each photo stays before the carousel moves on
   slideSeconds: 3.5,
 
-  // Song: drop an mp3 into /music and put its path here.
-  // If the file is missing, a soft music-box "Happy Birthday"
-  // melody is played instead, so the card is never silent.
+  // Song, played through YouTube's embedded player: the video id
+  // is the part after "watch?v=" in the link.
+  youtubeId: "cw-Jnb6IIEA",
+  youtubeStartSeconds: 0, // start the song partway in, if you like
+
+  // Alternatively, drop an mp3 into /music, set youtubeId to "" and
+  // put the mp3 path here. If neither works, a soft music-box
+  // "Happy Birthday" melody plays so the card is never silent.
   song: "music/song.mp3",
 };

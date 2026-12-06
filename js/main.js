@@ -105,7 +105,7 @@
   const musicBtn = $("musicBtn");
   let useSynth = false, synth = null, playing = false;
 
-  audio.src = C.song;
+  if (!C.youtubeId) audio.src = C.song;
   audio.addEventListener("error", () => { useSynth = true; if (playing) { audio.pause(); startSynth(); } });
 
   // Soft music-box "Happy Birthday" (public-domain melody) as a fallback.
@@ -145,8 +145,38 @@
   }
   function startSynth() { synth = synth || makeSynth(); synth.start(); }
 
+  // ---- YouTube player (hidden, audio only) ----
+  let yt = null, ytReady = false, ytFailed = !C.youtubeId;
+  if (C.youtubeId) {
+    const holder = document.createElement("div");
+    holder.id = "ytHolder";
+    holder.style.cssText = "position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(holder);
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player("ytHolder", {
+        width: 1, height: 1, videoId: C.youtubeId,
+        playerVars: {
+          autoplay: 0, controls: 0, loop: 1, playlist: C.youtubeId,
+          start: C.youtubeStartSeconds || 0, playsinline: 1,
+        },
+        events: {
+          onReady: () => { ytReady = true; yt.setVolume(100); if (playing) yt.playVideo(); },
+          onError: () => { ytFailed = true; if (playing) startSynth(); },
+        },
+      });
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.onerror = () => { ytFailed = true; if (playing) startSynth(); };
+    document.head.appendChild(tag);
+    // If YouTube can't load at all (offline, blocked), fall back after a while.
+    setTimeout(() => { if (!ytReady && !ytFailed) { ytFailed = true; if (playing) startSynth(); } }, 8000);
+  }
+
   function playMusic() {
     playing = true; musicBtn.classList.add("playing");
+    if (C.youtubeId && !ytFailed) { if (ytReady) yt.playVideo(); return; }
+    if (C.youtubeId) useSynth = true;
     if (useSynth) return startSynth();
     audio.volume = 0;
     audio.play().then(() => {
@@ -159,6 +189,7 @@
   }
   function pauseMusic() {
     playing = false; musicBtn.classList.remove("playing");
+    if (C.youtubeId && !ytFailed) { if (ytReady) yt.pauseVideo(); return; }
     if (useSynth) synth && synth.stop(); else audio.pause();
   }
   musicBtn.addEventListener("click", () => (playing ? pauseMusic() : playMusic()));
