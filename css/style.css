@@ -5,18 +5,23 @@
   --gold: #ffd36e;
   --ink: #3b1d3a;
   --cream: #fff8f2;
+  --slide: min(78vw, 46vh, 440px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { background: #12061f; scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
 
 body {
   font-family: "Poppins", system-ui, sans-serif;
   color: #fff;
   min-height: 100vh;
-  overflow-x: hidden;
-  background: radial-gradient(ellipse at top, #4b1f5e 0%, #2a0f3d 45%, #12061f 100%) fixed;
+  overflow-x: hidden; overflow-x: clip;
+}
+/* fixed backdrop layer (background-attachment: fixed is unreliable on phones) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at top, #4b1f5e 0%, #2a0f3d 45%, #12061f 100%);
 }
 
 body.locked { overflow: hidden; }
@@ -171,12 +176,13 @@ body.locked { overflow: hidden; }
   text-align: center; color: var(--rose); margin-bottom: 2rem;
   text-shadow: 0 0 18px rgba(255, 111, 165, .45);
 }
-.gallery { padding: 4rem 0 3rem; }
+.gallery { padding: 4rem 0 3rem; overflow: hidden; overflow: clip; }
 
 .carousel {
   position: relative;
-  height: clamp(340px, 62vh, 540px);
+  height: calc(var(--slide) + 50px);
   perspective: 1400px;
+  overflow: hidden;
   touch-action: pan-y;
   user-select: none;
 }
@@ -184,7 +190,7 @@ body.locked { overflow: hidden; }
 
 .slide {
   position: absolute; left: 50%; top: 50%;
-  width: min(78vw, 46vh, 440px); aspect-ratio: 1 / 1;
+  width: var(--slide); aspect-ratio: 1 / 1;
   margin: 0;
   border-radius: 18px; overflow: hidden;
   background: #2a1236;
@@ -219,7 +225,7 @@ body.locked { overflow: hidden; }
 .next { right: max(12px, 4vw); }
 
 .caption {
-  text-align: center; margin-top: 1.4rem; min-height: 1.6em;
+  text-align: center; margin-top: 1rem; min-height: 3.2em; padding: 0 1.2rem;
   font-size: 1.15rem; font-weight: 300; letter-spacing: .03em;
   transition: opacity .4s;
 }
@@ -339,4 +345,26 @@ body.locked { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ================= Phones ================= */
+@media (max-width: 600px) {
+  .gallery { padding: 3rem 0 2rem; }
+  .section-title { margin-bottom: 1rem; }
+  .caption { font-size: 1rem; line-height: 1.6; }
+  .nav { width: 40px; height: 40px; font-size: 1.6rem; }
+  .slide { border-width: 4px; }
+  .letter-wrap { padding: 2rem .9rem 3.5rem; }
+  .letter-inner p { font-size: .98rem; }
+  .letter-inner p:first-child { font-size: 2rem; }
+  .cake-wrap { padding: 2rem 1rem 3.5rem; }
+  .music-btn { width: 44px; height: 44px; top: 12px; right: 12px; }
+  .wish { font-size: 1.75rem; text-align: center; }
+  .section-title { font-size: 2.1rem; padding: 0 .8rem; }
+}
+@media (max-width: 380px) {
+  .cake { transform: scale(.85); }
+  .dot { width: 7px; height: 7px; }
+  .dots { gap: 7px; }
+  .dot.active { width: 20px; }
 }

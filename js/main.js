@@ -241,8 +241,9 @@
       let off = i - current;
       if (off > n / 2) off -= n;
       if (off < -n / 2) off += n;
+      const visible = Math.abs(off) <= 2;
+      off = Math.max(-3, Math.min(3, off)); // park hidden photos just off-stage
       const abs = Math.abs(off);
-      const visible = abs <= 2;
       s.style.transform =
         `translate(-50%, -50%) translateX(${off * spread}px) translateZ(${-abs * 180}px) rotateY(${-off * 28}deg)`;
       s.style.opacity = visible ? String(1 - abs * 0.28) : "0";
