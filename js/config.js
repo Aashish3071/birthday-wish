@@ -35,7 +35,7 @@ window.CARD_CONFIG = {
 
   // Song, played through YouTube's embedded player: the video id
   // is the part after "watch?v=" in the link.
-  youtubeId: "cw-Jnb6IIEA",
+  youtubeId: "", // using the mp3 below instead
   youtubeStartSeconds: 0, // start the song partway in, if you like
 
   // Alternatively, drop an mp3 into /music, set youtubeId to "" and
