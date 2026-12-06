@@ -22,12 +22,22 @@ window.CARD_CONFIG = {
   // Photos for the carousel. Put your images in the /photos folder
   // (jpg / png / webp all work) and list them here with a caption.
   photos: [
-    { src: "photos/photo1.svg", caption: "That smile ☺️" },
-    { src: "photos/photo2.svg", caption: "Best memories" },
-    { src: "photos/photo3.svg", caption: "Adventures together" },
-    { src: "photos/photo4.svg", caption: "Sunshine in human form" },
-    { src: "photos/photo5.svg", caption: "Always glowing" },
-    { src: "photos/photo6.svg", caption: "Here's to many more!" },
+    { src: "photos/01.jpg", caption: "My favourite mood is any moment with you ❤️" },
+    { src: "photos/02.jpg", caption: "Same table, same smile, a new reason to adore you every time" },
+    { src: "photos/03.jpg", caption: "You glow brighter than every light in this city" },
+    { src: "photos/04.jpg", caption: "Some people find home in places, I found mine in you" },
+    { src: "photos/05.jpg", caption: "Cafés change, but you'll always be my favourite company" },
+    { src: "photos/06.jpg", caption: "Even the ordinary rides feel magical with you beside me" },
+    { src: "photos/07.jpg", caption: "That smile could brighten a thousand dull days" },
+    { src: "photos/08.jpg", caption: "Little dates, big memories" },
+    { src: "photos/09.jpg", caption: "Every walk with you turns into a little adventure" },
+    { src: "photos/10.jpg", caption: "Laughing with you is my favourite thing to do" },
+    { src: "photos/11.jpg", caption: "Even in the dimmest light, you shine the most" },
+    { src: "photos/12.jpg", caption: "Golden hour has nothing on your glow ✨" },
+    { src: "photos/13.jpg", caption: "Side by side, that's where I always want to be" },
+    { src: "photos/14.jpg", caption: "Silly selfies, priceless moments" },
+    { src: "photos/15.jpg", caption: "You are my every day, not just my special day" },
+    { src: "photos/16.jpg", caption: "Here's to a lifetime of memories together, Bhawna 🎂" },
   ],
 
   // Seconds each photo stays before the carousel moves on

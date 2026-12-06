@@ -184,7 +184,7 @@ body.locked { overflow: hidden; }
 
 .slide {
   position: absolute; left: 50%; top: 50%;
-  width: clamp(220px, 34vh, 360px); aspect-ratio: 4 / 5;
+  width: min(78vw, 46vh, 440px); aspect-ratio: 1 / 1;
   margin: 0;
   border-radius: 18px; overflow: hidden;
   background: #2a1236;
@@ -193,8 +193,14 @@ body.locked { overflow: hidden; }
   transition: transform .9s cubic-bezier(.22, .9, .3, 1), opacity .9s, filter .9s;
   cursor: pointer;
 }
+.slide::before {
+  content: ""; position: absolute; inset: -30px;
+  background: var(--bg) center / cover no-repeat;
+  filter: blur(22px) brightness(.75) saturate(1.2);
+}
 .slide img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+  position: relative;
+  width: 100%; height: 100%; object-fit: contain; display: block;
   pointer-events: none;
 }
 .slide.active img { animation: kenburns 7s ease-in-out infinite alternate; }

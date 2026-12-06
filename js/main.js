@@ -220,8 +220,9 @@
   const slides = C.photos.map((p, i) => {
     const fig = document.createElement("figure");
     fig.className = "slide";
+    fig.style.setProperty("--bg", `url("${new URL(p.src, location.href).href}")`);
     const img = new Image();
-    img.src = p.src; img.alt = p.caption || `Photo ${i + 1}`; img.loading = i < 3 ? "eager" : "lazy";
+    img.src = p.src; img.alt = p.caption || `Photo ${i + 1}`; img.loading = "eager";
     fig.appendChild(img);
     fig.addEventListener("click", () => go(i));
     track.appendChild(fig);
