@@ -282,21 +282,30 @@
   layout();
 
   /* ================= Typewriter letter ================= */
+  // Typing starts only once the letter has scrolled up to the middle of the
+  // screen (i.e. she has moved on from the photos), and pauses whenever the
+  // letter is scrolled out of view, so she always gets to watch it being written.
   const letterEl = $("letter");
-  let typed = false;
+  const letterCard = document.querySelector(".letter");
+  let typed = false, letterInView = false, wake = null;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const whileHidden = () => letterInView ? Promise.resolve() : new Promise((r) => { wake = r; });
+
   async function typeLetter() {
     if (typed) return; typed = true;
     const cursor = document.createElement("span"); cursor.className = "cursor";
+    await sleep(500);
     for (const para of C.message) {
       const p = document.createElement("p");
       letterEl.appendChild(p);
-      const chars = [...para];
-      for (const ch of chars) {
-        p.textContent += ch;
-        p.appendChild(cursor);
-        await new Promise((r) => setTimeout(r, ch === "," || ch === "." ? 160 : 28));
+      const text = document.createTextNode("");
+      p.append(text, cursor);
+      for (const ch of para) {
+        await whileHidden();
+        text.data += ch;
+        await sleep(ch === "," || ch === "." || ch === "!" ? 170 : 32);
       }
-      await new Promise((r) => setTimeout(r, 350));
+      await sleep(400);
     }
     cursor.remove();
     $("signature").classList.add("show");
@@ -308,11 +317,22 @@
       for (const en of entries) {
         if (!en.isIntersecting) continue;
         en.target.classList.add("in");
-        if (en.target.classList.contains("letter")) typeLetter();
         io.unobserve(en.target);
       }
     }, { threshold: 0.25 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // Start typing when the top of the letter reaches the upper 55% of the screen.
+    const startIo = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { startIo.disconnect(); letterInView = true; typeLetter(); }
+    }, { rootMargin: "0px 0px -45% 0px" });
+    startIo.observe(letterCard);
+
+    // Pause / resume while the letter is out of / back in view.
+    new IntersectionObserver((entries) => {
+      letterInView = entries[0].isIntersecting;
+      if (letterInView && wake) { wake(); wake = null; }
+    }, { threshold: 0.15 }).observe(letterCard);
   }
 
   /* ================= Cake ================= */
